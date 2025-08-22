@@ -107,15 +107,15 @@ int main() {
     auto start1 = chrono::high_resolution_clock::now();
     cout << "LHR4521: " << (db.isStolen("LHR4521") ? "STOLEN" : "NOT STOLEN") << endl;
     auto end1 = chrono::high_resolution_clock::now();
-    auto duration1 = chrono::duration_cast<chrono::milliseconds>(end1 - start1).count();
-    cout << "Lookup time for LHR4521: " << duration1 << " ms" << endl;
+    auto duration1 = chrono::duration_cast<chrono::nanoseconds>(end1 - start1).count();
+    cout << "Lookup time for LHR4521: " << duration1 << " ns" << endl;
 
     // Calculate lookup time for LHR4522
     auto start2 = chrono::high_resolution_clock::now();
     cout << "LHR4522: " << (db.isStolen("LHR4522") ? "STOLEN" : "NOT STOLEN") << endl;
     auto end2 = chrono::high_resolution_clock::now();
-    auto duration2 = chrono::duration_cast<chrono::milliseconds>(end2 - start2).count();
-    cout << "Lookup time for LHR4522: " << duration2 << " ms" << endl;
+    auto duration2 = chrono::duration_cast<chrono::nanoseconds>(end2 - start2).count();
+    cout << "Lookup time for LHR4522: " << duration2 << " ns" << endl;
 
     cout << "\nTesting lookups:" << endl;
     cout << "LHR4521: " << (db.isStolen("LHR4521") ? "STOLEN" : "NOT STOLEN") << endl;
