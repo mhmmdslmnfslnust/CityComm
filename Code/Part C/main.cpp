@@ -135,43 +135,41 @@ private:
 public:
     AVLTree() : root(nullptr) {} // Default constructor
 
-    void insert(string facility_id, int usage_count) {
+    void insert(string facility_id, int usage_count) { // Public insert function
         root = insert(root, facility_id, usage_count);
         cout << "Inserted " << facility_id << " with usage " << usage_count << endl;
     }
-    
-    int range_query(int min, int max) {
+
+    int range_query(int min, int max) { // Public range query function
         int count = rangeCount(root, min, max);
         cout << "Facilities with usage between " << min << "-" << max << ": " << count << endl;
         return count;
     }
     
-    int median_usage() {
-        if (!root) return -1;
-        
-        int totalNodes = getSize(root);
-        
-        if (totalNodes % 2 == 1) {
-            // Odd number of nodes
-            AVLNode* median = findKthSmallest(root, (totalNodes + 1) / 2);
-            cout << "Median usage (odd): " << median->usage_count << endl;
-            return median->usage_count;
-        } else {
-            // Even number of nodes - average of middle two
-            AVLNode* median1 = findKthSmallest(root, totalNodes / 2);
-            AVLNode* median2 = findKthSmallest(root, totalNodes / 2 + 1);
-            int medianValue = (median1->usage_count + median2->usage_count) / 2;
-            cout << "Median usage (even): " << medianValue << endl;
+    int median_usage() { // This function is to find median usage
+        if (!root) return -1; // If tree is empty, return -1
+
+        int totalNodes = getSize(root); // Total number of nodes
+
+        if (totalNodes % 2 == 1) { // If Odd number of nodes
+            AVLNode* median = findKthSmallest(root, (totalNodes + 1) / 2); // Find the middle node, in this case
+            cout << "Median usage (odd): " << median->usage_count << endl; // A message, can skip this
+            return median->usage_count; // Return the value
+        } else {             // In case of Even number of node returning average of middle two
+            AVLNode* median1 = findKthSmallest(root, totalNodes / 2); // First middle
+            AVLNode* median2 = findKthSmallest(root, totalNodes / 2 + 1); // Second middle
+            int medianValue = (median1->usage_count + median2->usage_count) / 2; // Average of two middle values as median
+            cout << "Median usage (even): " << medianValue << endl; // A message for app user, can skip this
             return medianValue;
         }
     }
-    
-    void display() {
-        vector<pair<string, int>> facilities;
-        inorderTraversal(root, facilities);
-        cout << "Facilities (sorted by usage): ";
-        for (auto& f : facilities) {
-            cout << "[" << f.first << ":" << f.second << "] ";
+
+    void display() { // A simple display function
+        vector<pair<string, int>> facilities; // Vector to hold facilities data
+        inorderTraversal(root, facilities); // Perform inorder traversal to fill the vector
+        cout << "Facilities (sorted by usage): "; // A message for user
+        for (auto& f : facilities) { // Iterate over facilities
+            cout << "[" << f.first << ":" << f.second << "] "; // Print first (facility ID) and second (usage count)
         }
         cout << endl;
     }
