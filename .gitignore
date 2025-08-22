@@ -1,6 +1,8 @@
-Final_Lab_DSA.docx
+# Final_Lab_DSA.docx
+*.docx
 Final_Lab_DSA.pdf
 
 .vscode/
 
 *.exe
+*.xlsx
