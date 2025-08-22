@@ -180,10 +180,6 @@ public:
 };
 
 int main() {
-    cout << "=== CityComm Public Facility Usage Statistics ===" << endl;
-    cout << "AVL Tree Implementation" << endl;
-    cout << "=================================================" << endl;
-    
     AVLTree facilityTree;
     
     cout << "\nInserting 12 facilities with usage data:" << endl;
