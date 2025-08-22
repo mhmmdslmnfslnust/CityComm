@@ -7,29 +7,28 @@ using namespace std;
 
 class StolenVehicleDatabase {
 private:
-    static const int TABLE_SIZE = 50;
-    vector<list<string>> hashTable;
+    static const int TABLE_SIZE = 20; // In this case, using a fixed table size that will be based on the expected number of vehicles, we want load factor to be 1 ideally
+    vector<list<string>> hashTable;  // Separate chaining hash table, vector of linked lists of strings
 
-    // Simple hash function
-    int hashFunction(const string& vehicleId) {
-        int hash = 0;
-        for (char c : vehicleId) {
-            hash += c;
+    int hashFunction(const string& vehicleId) { // A simple hash function
+        int hash = 0; // Initialize hash value
+        for (char c : vehicleId) { // Iterate over each character in the vehicle ID
+            hash += c; // Add ASCII value of character to hash
         }
-        return hash % TABLE_SIZE;
+        return hash % TABLE_SIZE; // Using mod operator to ensure hash value fits within table size
     }
 
 public:
-    StolenVehicleDatabase() : hashTable(TABLE_SIZE) {}
+    StolenVehicleDatabase() : hashTable(TABLE_SIZE) {} // Initialize hash table with empty lists, notice that we are not taking any initial values, but size of table is fixed
 
-    // Add a stolen vehicle ID - O(1) average time
+    // Add a stolen vehicle ID - O(lambda) where lambda is the load factor
     void addVehicle(const string& vehicleId) {
         int index = hashFunction(vehicleId);
         hashTable[index].push_back(vehicleId);
         cout << "Added: " << vehicleId << " at index " << index << endl;
     }
 
-    // Check if vehicle is stolen - O(1) average time
+    // Check if vehicle is stolen - O(lambda) , lambda = n/m, where n is the number of elements and m is the table size
     bool isStolen(const string& vehicleId) {
         int index = hashFunction(vehicleId);
         for (const string& id : hashTable[index]) {
@@ -40,46 +39,7 @@ public:
         return false;
     }
 
-    // Analysis functions for report
-    // void displayCollisionAnalysis() {
-    //     cout << "\n=== COLLISION POLICY ANALYSIS ===" << endl;
-    //     cout << "Collision Resolution: SEPARATE CHAINING" << endl;
-    //     cout << "Data Structure: vector<list<string>> hashTable" << endl;
-    //     cout << "Table Size: " << TABLE_SIZE << endl;
-        
-    //     int totalVehicles = 0;
-    //     int occupiedSlots = 0;
-    //     int maxChainLength = 0;
-    //     int totalCollisions = 0;
-        
-    //     for (int i = 0; i < TABLE_SIZE; i++) {
-    //         int chainLength = hashTable[i].size();
-    //         if (chainLength > 0) {
-    //             occupiedSlots++;
-    //             totalVehicles += chainLength;
-    //             if (chainLength > 1) {
-    //                 totalCollisions += (chainLength - 1);
-    //             }
-    //             maxChainLength = max(maxChainLength, chainLength);
-    //         }
-    //     }
-        
-    //     double loadFactor = (double)totalVehicles / TABLE_SIZE;
-        
-    //     cout << "Total vehicles (N): " << totalVehicles << endl;
-    //     cout << "Load Factor (λ = N/TABLE_SIZE): " << loadFactor << endl;
-    //     cout << "Occupied slots: " << occupiedSlots << "/" << TABLE_SIZE << endl;
-    //     cout << "Maximum chain length: " << maxChainLength << endl;
-    //     cout << "Total collisions occurred: " << totalCollisions << endl;
-        
-    //     cout << "\nWHERE SEPARATE CHAINING IS AT PLAY:" << endl;
-    //     cout << "Each hashTable[i] is a linked list (std::list)" << endl;
-    //     cout << "When collision occurs, new vehicle is added to the list" << endl;
-    //     cout << "Lookup searches through the chain at hashTable[index]" << endl;
-    //     cout << "====================================" << endl;
-    // }
-    
-    void displayChainContents() {
+    void displayChainContents() { // A rather simple display function
         cout << "\n=== CHAIN CONTENTS (Showing Collisions) ===" << endl;
         for (int i = 0; i < TABLE_SIZE; i++) {
             if (!hashTable[i].empty()) {
@@ -123,8 +83,6 @@ int main() {
     cout << "LHR4521: " << (db.isStolen("LHR4521") ? "STOLEN" : "NOT STOLEN") << endl;
     cout << "LHR4522: " << (db.isStolen("LHR4522") ? "STOLEN" : "NOT STOLEN") << endl;
     
-    // Display analysis for report
-    // db.displayCollisionAnalysis();
     db.displayChainContents();
 
     return 0;
