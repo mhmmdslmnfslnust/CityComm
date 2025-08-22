@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <chrono>
 #include <list>
 
 using namespace std;
@@ -25,7 +26,7 @@ public:
     void addVehicle(const string& vehicleId) {
         int index = hashFunction(vehicleId);
         hashTable[index].push_back(vehicleId);
-        cout << "Added: " << vehicleId << " at index " << index << endl;
+        // cout << "Added: " << vehicleId << " at index " << index << endl;
     }
 
     // Check if vehicle is stolen - O(lambda) , lambda = n/m, where n is the number of elements and m is the table size
@@ -55,9 +56,9 @@ public:
 };
 
 int main() {
-    StolenVehicleDatabase db;
+    StolenVehicleDatabase db; // Table size 20
     
-    // Adding sample data of vehicle ids in the database
+    // Adding sample data of vehicle ids in the database, 40 IDs, load factor = 2
     db.addVehicle("LHR4521");
     db.addVehicle("KHI8729");
     db.addVehicle("ISB3345");
@@ -78,12 +79,49 @@ int main() {
     db.addVehicle("CHT9301");
     db.addVehicle("MIR6857");
     db.addVehicle("SIB4580");
+    // More 20
+    db.addVehicle("KAS1234");
+    db.addVehicle("JAM5678");
+    db.addVehicle("GIL9101");
+    db.addVehicle("HUN2345");
+    db.addVehicle("SKR6789");
+    db.addVehicle("TUR3456");
+    db.addVehicle("LAY7890");
+    db.addVehicle("BAG4321");
+    db.addVehicle("KOH8765");
+    db.addVehicle("DAD2109");
+    db.addVehicle("NAR6543");
+    db.addVehicle("ABB3210");
+    db.addVehicle("MAN5432");
+    db.addVehicle("KHU1098");
+    db.addVehicle("SHA8761");
+    db.addVehicle("JAC4329");
+    db.addVehicle("THA6542");
+    db.addVehicle("KAM3217");
+    db.addVehicle("ORA5438");
+    db.addVehicle("PAN1092");
+
+    cout << "\nTesting lookups:" << endl;
+
+    // Calculate lookup time for LHR4521
+    auto start1 = chrono::high_resolution_clock::now();
+    cout << "LHR4521: " << (db.isStolen("LHR4521") ? "STOLEN" : "NOT STOLEN") << endl;
+    auto end1 = chrono::high_resolution_clock::now();
+    auto duration1 = chrono::duration_cast<chrono::milliseconds>(end1 - start1).count();
+    cout << "Lookup time for LHR4521: " << duration1 << " ms" << endl;
+
+    // Calculate lookup time for LHR4522
+    auto start2 = chrono::high_resolution_clock::now();
+    cout << "LHR4522: " << (db.isStolen("LHR4522") ? "STOLEN" : "NOT STOLEN") << endl;
+    auto end2 = chrono::high_resolution_clock::now();
+    auto duration2 = chrono::duration_cast<chrono::milliseconds>(end2 - start2).count();
+    cout << "Lookup time for LHR4522: " << duration2 << " ms" << endl;
 
     cout << "\nTesting lookups:" << endl;
     cout << "LHR4521: " << (db.isStolen("LHR4521") ? "STOLEN" : "NOT STOLEN") << endl;
     cout << "LHR4522: " << (db.isStolen("LHR4522") ? "STOLEN" : "NOT STOLEN") << endl;
     
-    db.displayChainContents();
+    // db.displayChainContents();
 
     return 0;
 }
